@@ -1,0 +1,45 @@
+`timescale 1ns / 1ps
+
+module usart_top #(
+    parameter CLK_FREQ = 50000000, 
+    parameter BAUD_RATE = 115200
+)(
+    input wire clk,
+    input wire rst,
+    
+    // Receiver interface
+    input wire rx,
+    output wire [7:0] rx_data,
+    output wire rx_ready,
+    
+    // Transmitter interface
+    input wire tx_start,
+    input wire [7:0] tx_data,
+    output wire tx,
+    output wire tx_busy
+);
+
+    usart_tx #(
+        .CLK_FREQ(CLK_FREQ),
+        .BAUD_RATE(BAUD_RATE)
+    ) tx_inst (
+        .clk(clk),
+        .rst(rst),
+        .tx_start(tx_start),
+        .tx_data(tx_data),
+        .tx(tx),
+        .tx_busy(tx_busy)
+    );
+
+    usart_rx #(
+        .CLK_FREQ(CLK_FREQ),
+        .BAUD_RATE(BAUD_RATE)
+    ) rx_inst (
+        .clk(clk),
+        .rst(rst),
+        .rx(rx),
+        .rx_data(rx_data),
+        .rx_ready(rx_ready)
+    );
+
+endmodule
